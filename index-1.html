@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINA — Minimal Lifestyle Store</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --cream:#fffaf0; --yellow:#ffe66d; --pink:#ffd6e7; --blue:#cfe8ff;
+      --green:#d9f5d0; --ink:#171717; --muted:#666; --white:#fff;
+    }
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit;cursor:pointer;border:0}
+    .promo{background:var(--yellow);padding:9px 20px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,250,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid #ddd}
+    nav{max-width:1400px;margin:auto;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+    .logo{font-size:25px;font-weight:900;letter-spacing:-.08em}
+    .menu{display:flex;gap:28px;font-size:13px;font-weight:700}
+    .icons{display:flex;gap:14px;font-size:13px}
+    .hero{max-width:1400px;margin:18px auto;padding:0 24px}
+    .hero-box{min-height:570px;border-radius:4px;background:var(--pink);display:flex;align-items:flex-end;padding:45px;position:relative;overflow:hidden}
+    .shape{position:absolute;border-radius:50%;background:var(--blue);width:430px;height:430px;right:9%;top:-80px}
+    .shape2{position:absolute;width:260px;height:260px;background:var(--green);border-radius:45% 55% 50% 50%;right:24%;bottom:-90px}
+    .hero-copy{position:relative;z-index:2;max-width:520px}
+    .eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:800;margin-bottom:15px}
+    h1{font-size:clamp(52px,8vw,110px);line-height:.88;letter-spacing:-.08em;margin-bottom:28px}
+    .hero p{max-width:420px;color:#333;font-size:15px;margin-bottom:25px}
+    .btn{display:inline-flex;padding:14px 23px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    section{max-width:1400px;margin:90px auto;padding:0 24px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+    h2{font-size:34px;letter-spacing:-.05em}
+    .link{font-size:12px;text-decoration:underline}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{min-width:0}
+    .photo{aspect-ratio:1/1.08;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+    .photo span{font-size:80px;filter:drop-shadow(0 15px 10px rgba(0,0,0,.08));transition:.35s}
+    .card:hover .photo span{transform:translateY(-7px) rotate(-3deg)}
+    .p1{background:#dff1ff}.p2{background:#ffe1ec}.p3{background:#fff0ad}.p4{background:#dff3d7}
+    .badge{position:absolute;left:12px;top:12px;background:#fff;padding:6px 9px;font-size:9px;font-weight:800}
+    .info{padding:13px 2px}
+    .name{font-size:13px;font-weight:700}
+    .price{font-size:12px;color:var(--muted);margin-top:4px}
+    .story{display:grid;grid-template-columns:1fr 1fr;min-height:530px}
+    .story-text{background:var(--blue);padding:70px;display:flex;flex-direction:column;justify-content:center}
+    .story-text h2{font-size:55px;line-height:.95;margin:15px 0 22px}
+    .story-art{background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:150px}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .cat{min-height:270px;padding:25px;display:flex;align-items:flex-end;font-size:28px;font-weight:900;letter-spacing:-.05em}
+    .cat:nth-child(1){background:var(--green)}.cat:nth-child(2){background:var(--pink)}.cat:nth-child(3){background:var(--blue)}
+    footer{background:#171717;color:#fff;margin-top:100px;padding:65px 24px}
+    .footer-inner{max-width:1400px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}
+    footer h3{font-size:28px;letter-spacing:-.06em}
+    footer p,footer a{font-size:12px;color:#bbb;display:block;margin:8px 0}
+    .cart{position:fixed;right:20px;bottom:20px;background:#171717;color:#fff;border-radius:50px;padding:13px 18px;font-size:12px;font-weight:800;box-shadow:0 8px 30px #0002;z-index:30}
+    @media(max-width:800px){
+      .menu{display:none}.hero-box{min-height:560px;padding:28px}.shape{width:300px;height:300px;right:-80px}
+      .grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr}.story-text{padding:45px}.story-text h2{font-size:43px}
+      .categories{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:480px){
+      nav{padding:0 16px}.hero,section{padding:0 16px}.grid{gap:10px}.hero-box{min-height:530px}
+      .icons{gap:7px}.footer-inner{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="promo">FREE SHIPPING • DESAIN BARU SETIAP MINGGU • MADE FOR EVERYDAY</div>
+
+  <header>
+    <nav>
+      <a class="logo" href="#">LUMINA.</a>
+      <div class="menu">
+        <a href="#new">NEW IN</a><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a>
+      </div>
+      <div class="icons"><span>SEARCH</span><span>♡</span><span>🛍 <b id="count">0</b></span></div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-box">
+        <div class="shape"></div><div class="shape2"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">New collection / 2026</div>
+          <h1>Simple.<br>Bright.<br>Yours.</h1>
+          <p>Produk sehari-hari dengan bentuk sederhana, warna cerah, dan karakter yang menyenangkan.</p>
+          <a class="btn" href="#new">Shop collection</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="new">
+      <div class="section-head"><h2>New In</h2><a class="link" href="#shop">VIEW ALL</a></div>
+      <div class="grid">
+        <article class="card"><div class="photo p1"><span>👜</span><small class="badge">NEW</small></div><div class="info"><div class="name">Cloud Mini Bag</div><div class="price">Rp 389.000</div></div></article>
+        <article class="card"><div class="photo p2"><span>🎒</span><small class="badge">NEW</small></div><div class="info"><div class="name">Candy Backpack</div><div class="price">Rp 529.000</div></div></article>
+        <article class="card"><div class="photo p3"><span>👒</span></div><div class="info"><div class="name">Sunny Cap</div><div class="price">Rp 189.000</div></div></article>
+        <article class="card"><div class="photo p4"><span>👕</span></div><div class="info"><div class="name">Everyday Tee</div><div class="price">Rp 249.000</div></div></article>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="story">
+        <div class="story-text">
+          <div class="eyebrow">Our philosophy</div>
+          <h2>Design simply.<br>Live boldly.</h2>
+          <p>Kami percaya desain yang baik tidak harus rumit. Setiap produk dibuat agar mudah dipakai, menyenangkan dilihat, dan cocok menemani aktivitas sehari-hari.</p>
+        </div>
+        <div class="story-art">✦</div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="section-head"><h2>Shop by mood</h2></div>
+      <div class="categories">
+        <a class="cat" href="#">EVERYDAY<br>ESSENTIALS ↗</a>
+        <a class="cat" href="#">COLOR<br>PLAY ↗</a>
+        <a class="cat" href="#">GO<br>ANYWHERE ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <button class="cart" onclick="addCart()">ADD TO BAG <span id="cartText">0</span></button>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <div><h3>LUMINA.</h3><p>Minimal design for brighter everyday moments.</p></div>
+      <div><b>SHOP</b><a href="#new">New In</a><a href="#shop">All Products</a></div>
+      <div><b>INFO</b><a href="#story">Our Story</a><a href="#">Shipping</a><a href="#">FAQ</a></div>
+      <div><b>FOLLOW</b><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Email</a></div>
+    </div>
+  </footer>
+
+  <script>
+    let cart=0;
+    function addCart(){
+      cart++;
+      document.getElementById('count').textContent=cart;
+      document.getElementById('cartText').textContent=cart;
+    }
+  </script>
+</body>
+</html>
